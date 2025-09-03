@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 1rem;
+    }
+
+    input[type="text"] {
+      padding: 0.5rem;
+      font-size: 1rem;
+      width: 80%;
+      max-width: 400px;
+      margin: 1rem 0;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .movie-details {
+      margin: 2rem auto;
+      max-width: 500px;
+      background: white;
+      padding: 1rem;
+      border-radius: 5px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .movie-details img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Movie Search</h1>
+    <p>Enter a movie name to fetch its details</p>
+  </header>
+
+  <main>
+    <input type="text" id="movieName" placeholder="Enter movie name...">
+    <button id="fetchMovie">Search</button>
+    <div id="result" class="movie-details" style="display: none;"></div>
+    <p id="errorMessage" class="error" style="display: none;"></p>
+  </main>
+
+  <script>
+    const apiKey = "http://www.omdbapi.com/?i=tt3896198&apikey=fd7cca71"; // Replace with your OMDb API key
+    const fetchMovieButton = document.getElementById("fetchMovie");
+    const movieNameInput = document.getElementById("movieName");
+    const resultDiv = document.getElementById("result");
+    const errorMessage = document.getElementById("errorMessage");
+
+    fetchMovieButton.addEventListener("click", () => {
+      const movieName = movieNameInput.value.trim();
+
+      if (!movieName) {
+        displayError("Please enter a movie name.");
+        return;
+      }
+
+      fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(Avatar)}&apikey=${apiKey}`)
+
+        .then(response => response.json())
+        .then(data => {
+          if (data.Response === "True") {
+            displayMovieDetails(data);
+          } else {
+            displayError(data.Error);
+          }
+        })
+        .catch(error => {
+          console.error("Error fetching data:", error);
+          displayError("Something went wrong. Please try again later.");
+        });
+    });
+
+    function displayMovieDetails(movie) {
+      errorMessage.style.display = "none";
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `
+        <h2>${movie.Title} (${movie.Year})</h2>
+        <img src="${movie.Poster}" alt="${movie.Title}">
+        <p>${movie.Plot}</p>
+      `;
+    }
+
+    function displayError(message) {
+      resultDiv.style.display = "none";
+      errorMessage.style.display = "block";
+      errorMessage.textContent = message;
+    }
+  </script>
+</body>
+</html>

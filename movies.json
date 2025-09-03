@@ -1,0 +1,12 @@
+  
+// {
+//   "name": "movie-search-app",
+//   "version": "1.0.0",
+//   "description": "A simple movie search app using OMDb API",
+//   "main": "script.js",
+//   "dependencies": {
+//     "bootstrap": "^5.0.2"
+//   },
+//   "author": "Your Name",
+//   "license": "MIT"
+// }
